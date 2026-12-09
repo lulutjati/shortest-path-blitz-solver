@@ -82,6 +82,11 @@ def main():
 
     for s, targets in by_src.items():
         mark += 1
+        # Fast path: the only question from this source is s -> s.
+        if len(targets) == 1 and s in targets:
+            for qi in targets[s]:
+                ans[qi] = 0
+            continue
         dist[s] = 0
         stamp[s] = mark
         heap = [(0, s)]
